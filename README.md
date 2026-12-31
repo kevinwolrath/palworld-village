@@ -1,12 +1,13 @@
 # WedgeVillage
 
-An original, walkable settlement added to Palworld's open world, populated by NPCs and Pals. The player discovers an existing community rather than constructing a base.
+An original, walkable settlement added to Palworld's open world, populated by NPCs and Pals, with functional shops, quest givers and a protected settlement boundary that excludes hostile wild creatures and bandits. The player discovers an existing community rather than constructing a base.
 
 ## Direction
 
 - Compact late-medieval / early-Victorian-inspired architecture: stone foundations, brick workshops, timber shopfronts, slate roofs, a market square and winding lanes.
 - Original layout and identity; no copied town, characters or assets from another game.
-- Residents with recognizable roles and simple daily routines.
+- Residents with recognizable roles and daily routines, shopkeepers, guards, and quest givers.
+- A protected settlement with functional trading, quests and persistent NPC interactions.
 - Build on verified Palworld modding capabilities and legally usable, original or licensed assets.
 - Prioritize stable frame times on an RTX 4070 laptop (8 GB VRAM); scale population and decoration before increasing footprint.
 

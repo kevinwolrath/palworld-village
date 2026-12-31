@@ -9,6 +9,12 @@
 ## Discovery gate
 Record the exact Palworld version, platform (Steam first unless otherwise decided), mod loader and packaging approach in mod/discovery.md. Verify actual loader compatibility, game class availability, spawn support, persistence, world placement and navigation on a disposable save. Do not assume Unreal tooling or API signatures will work without a local probe.
  
+## Runtime service boundaries
+- Settlement protection: local boundary, hostile access and spawn filtering, friendly passage, and recovery on reload. Verify enforcement against pursuit, perimeter gaps and ranged attacks; do not rely solely on decorative walls.
+- NPC lifecycle: stable resident identity, local schedules, navigation and bounded simulation.
+- Commerce: verified trade interaction, inventory/currency changes, stock and persistence.
+- Quest system: offer, accept, progress, turn-in, rewards and persistent completion state. Validate rewards against duplication and interactions against the installed game's supported APIs.
+
 ## Safety and compatibility
 Use separate test saves, avoid modifying shipped files, provide a removal procedure, and keep spawn IDs stable across reloads. Start single-player and reject unsupported versions clearly. No redistribution of shipped game assets.
 
