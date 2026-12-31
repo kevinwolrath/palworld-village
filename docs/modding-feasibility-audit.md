@@ -31,19 +31,40 @@ The Workshop showed a notice on 2026-12-31 that uploads were temporarily suspend
 - Pocketpair's [mod guidelines](https://guideline.palworldgame.com/palworld-mod-guideline) could not be read (the page came back empty).
   **Read them before publishing anything.**
 
+## What existing mods show
+
+Read on 2026-12-31. Source code was read but not run, and none was copied. "Page" means only the author's description was read.
+
+| Mod | Read | What it shows for us |
+| --- | --- | --- |
+| [Palworld Quests](https://steamcommunity.com/sharedfiles/filedetails/?id=3797057330) | Page | Original quests with rewards and NPC givers exist. Adds its own tab to the Mission screen and reads progress from the character's record |
+| [Palworld AI](https://www.nexusmods.com/palworld/mods/6391) | Search summary only; Nexus blocks automated reading | Said to give human NPCs conversation and let them follow the player |
+| [PalworldVO](https://steamcommunity.com/sharedfiles/filedetails/?id=3773116923) | Page | The talk window can be hooked from Lua |
+| [Passive Pals](https://github.com/Alkeari/PassivePals-PUBLIC) | Source | Wild Pals' reactions can be changed per creature through `AIResponsePreset` on the AI sensor |
+| [Pal Event Director](https://github.com/throndir2/PalEventDirector) | Source | Spawns human NPCs with `SpawnNPCForServer` and directs them; its author reports crashes and calls it a laboratory build |
+| [Admin Commands](https://github.com/dkoz/AdminCommands) | Source | Spawning any NPC at given coordinates |
+| [Archipelago](https://github.com/willekeh/Palworld-Archipelago) (MIT) | Source | `PalQuestManager:OnCompletedQuest_ServerInternal` can be hooked |
+
+Published type listings also show, untested by us:
+- The game's own NPC spawner, `BP_MonoNPCSpawner_C`, has a walking route (`PathWalkArray`, `WalkPointRefarence`).
+- The game's NPC conversations have functions to check for, take and give items (`HasRequestItem`, `CunsumeRequestItem`, `AddItemToInventory`).
+
+Passive Pals' licence forbids modified or derived versions, and several other mods state no licence.
+We may use facts about the game's own functions, but must write our own code.
+
 ## Requirement results
 
 Outcomes: demonstrated / partial / unsupported / not tested. Evidence: [session results](evidence/modding-feasibility/session-results.md).
 
 | ID | Outcome | Result | Missing, and next smallest step |
 | --- | --- | --- | --- |
-| A01 | partial | Environment and tools recorded above | Look inside comparable merchant and quest mods |
+| A01 | partial | Environment, tools and comparable mods recorded above | Read the code of Palworld Quests and Palworld AI |
 | A02 | partial | Our mod loads and logs a unique marker; uninstall removes every added file | Start the game once after removal |
 | A03 | partial | Wall at a chosen point, no base needed, has collision, exactly one after leaving and returning, nothing left over in the save after a restart | The mod's own wall across a restart, and navigation around it, are untested; uses an engine cube, not an original mesh |
 | A04 | partial | Named shopkeeper appears at a fixed point, exactly one after leaving and returning | Walking between two points, talking to him, and identity after a restart |
-| A05 | not tested | The kit lists `PalNPCSpawnerBase:SetSpawnDisableFlag` | Disable the spawners in a zone, then test pursuit by a wild Pal and a bandit |
+| A05 | not tested | `SetSpawnDisableFlag` exists, and Passive Pals changes how creatures react | Disable spawners in a zone, make creatures near it ignore people, then test pursuit by a wild Pal and a bandit |
 | A06 | partial | Bought 3 wood for exactly 30 gold; purchases without enough gold took nothing | Use the real shop screen; check inventory and the packaged shop fix after a restart |
-| A07 | not tested | `DT_PalQuestData` holds 156 quests as table rows, each pointing to a blueprint class | Add one row and find out if a blueprint built in Unreal is required |
+| A07 | not tested | `DT_PalQuestData` holds 156 quests as table rows, each pointing to a blueprint class. Palworld Quests runs its own quest system instead | Build one small quest in our own Lua: talk, bring items, get a reward once, save progress |
 | A08 | not tested | Runtime placement of a mesh works | Package one original modular mesh with collision and LODs |
 | A09 | not tested | None | Measure the same route with and without the mod |
 | A10 | partial | Interim verdict below | Needs A05, A07 and A09 |
