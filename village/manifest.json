@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "name": "WedgeVillage",
+  "coordinate_space": "local_metres",
+  "world_anchor": null,
+  "limits": {
+    "buildings": 6,
+    "residents": 8
+  },
+  "locations": [
+    {
+      "id": "square",
+      "kind": "public",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "shop",
+      "kind": "building",
+      "x": -12,
+      "y": 6
+    },
+    {
+      "id": "smithy",
+      "kind": "building",
+      "x": 12,
+      "y": 6
+    },
+    {
+      "id": "inn",
+      "kind": "building",
+      "x": 0,
+      "y": 18
+    },
+    {
+      "id": "cottage_a",
+      "kind": "building",
+      "x": -16,
+      "y": -14
+    },
+    {
+      "id": "cottage_b",
+      "kind": "building",
+      "x": 16,
+      "y": -14
+    },
+    {
+      "id": "paddock",
+      "kind": "public",
+      "x": 20,
+      "y": 18
+    }
+  ],
+  "residents": [
+    {
+      "id": "merchant",
+      "role": "merchant",
+      "schedule": [
+        {
+          "hour": 0,
+          "location": "cottage_a"
+        },
+        {
+          "hour": 8,
+          "location": "shop"
+        },
+        {
+          "hour": 19,
+          "location": "inn"
+        },
+        {
+          "hour": 22,
+          "location": "cottage_a"
+        }
+      ]
+    },
+    {
+      "id": "smith",
+      "role": "smith",
+      "schedule": [
+        {
+          "hour": 0,
+          "location": "cottage_b"
+        },
+        {
+          "hour": 7,
+          "location": "smithy"
+        },
+        {
+          "hour": 18,
+          "location": "square"
+        },
+        {
+          "hour": 21,
+          "location": "cottage_b"
+        }
+      ]
+    },
+    {
+      "id": "innkeeper",
+      "role": "innkeeper",
+      "schedule": [
+        {
+          "hour": 0,
+          "location": "inn"
+        }
+      ]
+    },
+    {
+      "id": "farmer",
+      "role": "farmer",
+      "schedule": [
+        {
+          "hour": 0,
+          "location": "cottage_a"
+        },
+        {
+          "hour": 7,
+          "location": "paddock"
+        },
+        {
+          "hour": 18,
+          "location": "square"
+        },
+        {
+          "hour": 21,
+          "location": "cottage_a"
+        }
+      ]
+    },
+    {
+      "id": "resident",
+      "role": "resident",
+      "schedule": [
+        {
+          "hour": 0,
+          "location": "cottage_b"
+        },
+        {
+          "hour": 9,
+          "location": "square"
+        },
+        {
+          "hour": 20,
+          "location": "cottage_b"
+        }
+      ]
+    }
+  ]
+}

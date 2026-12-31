@@ -1,4 +1,4 @@
-# Palworld Village
+# WedgeVillage
 
 An original, walkable settlement added to Palworld's open world, populated by NPCs and Pals. The player discovers an existing community rather than constructing a base.
 

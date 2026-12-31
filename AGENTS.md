@@ -1,0 +1,3 @@
+# WedgeVillage development
+
+Read README.md and docs/ before working. Preserve original design, existing gameplay, performance budget, and reversible test installs. Do not use unverified game API names or ship copied assets. Use independent offline validation for village data; runtime claims require local Palworld evidence. For implementation tasks, freeze requirement-linked acceptance checks before changes, run relevant tests, and map evidence and diffs to the requirements. Never weaken checks or stub core functionality to pass. Record the game version and mod loader when working on runtime integration. Resolve routine decisions without blocking; flag material risks and continue unaffected work.
