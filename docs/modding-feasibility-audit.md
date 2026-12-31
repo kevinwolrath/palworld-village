@@ -1,0 +1,76 @@
+# Modding feasibility audit (issue #2)
+
+Status on 2026-12-31: **in progress. No GO decision yet.** Placing objects, adding a named shopkeeper and trading work
+in the installed game. Protection, quests, moving residents and performance have not been tested.
+
+## Installed environment (REQ-A01)
+
+| Item | Finding |
+| --- | --- |
+| Game | Palworld v1.1.1.106792, Steam build 27405241, x86-64; Unreal Engine 5.1 according to the community docs |
+| Existing mods | None before this audit |
+| Hardware | RTX 4070 laptop, 8 GB VRAM, driver 610.91 |
+
+| Tool | Version | Licence | Compatibility evidence |
+| --- | --- | --- | --- |
+| [UE4SS, Palworld build](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0) | 4.0.0 | MIT | Loaded on v1.1.1 |
+| [PalSchema](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.73) | 0.6.73 | MIT | Release notes say updated for 1.1; loaded on v1.1.1 |
+| [Palworld Modding Kit](https://github.com/localcc/PalworldModdingKit) | commit 4e3406b | None stated | Used only to look up class and function names |
+
+Alternatives: Steam Workshop packages (Pocketpair's own loader), LogicMods (Unreal 5.1 blueprints) and Pak asset mods.
+The Workshop showed a notice on 2026-12-31 that uploads were temporarily suspended.
+
+## Documentation found
+
+- [Pocketpair's mod docs](https://github.com/pocketpairjp/PalworldModUploader/tree/main/PalworldModUploader/docs/en) cover packaging,
+  installing and uploading. They say they do not explain how to create a mod and point to the two community sites below.
+- [PalSchema docs](https://okaetsu.github.io/PalSchema/): tables, buildings and spawns. Its `npcs` shop support is only visible in the source code.
+- [Palworld Modding Docs](https://pwmodding.wiki/) and the [PalMods course](https://www.palmods.gg/docs/authors/creating-mods):
+  setup, Lua, packaging and testing.
+- No guide was found for original quests, NPC movement or keeping hostiles out of an area.
+- Pocketpair's [mod guidelines](https://guideline.palworldgame.com/palworld-mod-guideline) could not be read (the page came back empty).
+  **Read them before publishing anything.**
+
+## Requirement results
+
+Outcomes: demonstrated / partial / unsupported / not tested. Evidence: [session results](evidence/modding-feasibility/session-results.md).
+
+| ID | Outcome | Result | Missing, and next smallest step |
+| --- | --- | --- | --- |
+| A01 | partial | Environment and tools recorded above | Look inside comparable merchant and quest mods |
+| A02 | partial | Our mod loads and logs a unique marker; uninstall removes every added file | Start the game once after removal |
+| A03 | partial | Wall at a chosen point, no base needed, has collision, exactly one after leaving and returning, nothing left over in the save after a restart | The mod's own wall across a restart, and navigation around it, are untested; uses an engine cube, not an original mesh |
+| A04 | partial | Named shopkeeper appears at a fixed point, exactly one after leaving and returning | Walking between two points, talking to him, and identity after a restart |
+| A05 | not tested | The kit lists `PalNPCSpawnerBase:SetSpawnDisableFlag` | Disable the spawners in a zone, then test pursuit by a wild Pal and a bandit |
+| A06 | partial | Bought 3 wood for exactly 30 gold; purchases without enough gold took nothing | Use the real shop screen; check inventory and the packaged shop fix after a restart |
+| A07 | not tested | `DT_PalQuestData` holds 156 quests as table rows, each pointing to a blueprint class | Add one row and find out if a blueprint built in Unreal is required |
+| A08 | not tested | Runtime placement of a mesh works | Package one original modular mesh with collision and LODs |
+| A09 | not tested | None | Measure the same route with and without the mod |
+| A10 | partial | Interim verdict below | Needs A05, A07 and A09 |
+
+## Interim verdict
+
+- **Demonstrated:** loading and removing a mod, placing objects, a named shopkeeper, custom stock and correct trades.
+- **Credible but untested:** walking residents, stopping spawns inside the village, original quests, original buildings.
+- **Unsupported:** nothing has been shown to be impossible.
+- **Recommendation:** continue with small experiments. Do not start full village production.
+
+## Recommended architecture so far
+
+- PalSchema JSON for residents, shop stock and spawn points.
+- A small UE4SS Lua script for what the tables cannot do: placed objects and linking the shop.
+- Placed objects are recreated from mod files and never written to the save, so removing the mod removes them.
+- Later, package it in Pocketpair's `Info.json` format instead of the manual test install.
+
+## Risks
+
+- Game updates can break UE4SS and PalSchema until they are updated. PalSchema needed new signatures for 1.1.
+- PalSchema's `Shop` block does not attach the shop to the NPC, so the mod relies on calling the internal `SetupShopData`.
+- What happens to a save containing our NPC data after the mod is removed is untested.
+
+## Next steps
+
+1. Protection (A05), because the village depends on it.
+2. The outstanding checks for A02, A03, A04 and A06, in the same session.
+3. One original quest (A07), then walking residents.
+4. Benchmark (A09) before adding more content. Estimates follow once A05 and A07 have results.

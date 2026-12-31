@@ -1,0 +1,22 @@
+### session 1
+[2026-12-31 23:08:42.8333445] Mod 'WedgeVillagePoC' has enabled.txt, starting mod.
+[2026-12-31 23:08:42.8379140] [Lua] [WedgeVillagePoC] loaded marker=WEDGE-POC-7F3A
+### session 2
+[2026-12-31 23:22:58.3105128] [PalSchema] Loading mod: WedgeVillageSchema
+[2026-12-31 23:22:58.5003049] Mod 'WedgeVillagePoC' has enabled.txt, starting mod.
+[2026-12-31 23:22:58.5061704] [Lua] [WedgeVillagePoC] loaded marker=WEDGE-POC-7F3A
+[2026-12-31 23:22:59.9209738] [PalSchema] Added shop for WedgeMerchant (ShopTableId: WedgeGeneralStore)
+[2026-12-31 23:22:59.9229296] [PalSchema] Added new npc 'WedgeMerchant'
+[2026-12-31 23:22:59.9272115] Added new spawn: (WedgeMerchant @ [X: -346040.000, Y: 263000.000, Z: 4100.000])
+[2026-12-31 23:23:53.3489680] [PalSchema] [debug] Spawned (WedgeMerchant @ [X: -346040.000, Y: 263000.000, Z: 4100.000]) in MainGrid_L15_X0_Y0_DLC881EFB3
+[2026-12-31 23:23:56.7963209] [Lua] [WedgeVillagePoC] wall created
+[2026-12-31 23:23:57.2874631] Error: [Lua::call_function] lua_pcall returned LUA_ERRRUN => ...naries\Win64\ue4ss\Mods\WedgeVillagePoC\Scripts\main.lua:37: Tried calling a member function but the UObject instance is nullptr
+	...naries\Win64\ue4ss\Mods\WedgeVillagePoC\Scripts\main.lua:37: in function <...naries\Win64\ue4ss\Mods\WedgeVillagePoC\Scripts\main.lua:33>
+[2026-12-31 23:25:07.0107844] [Lua] [WedgeVillagePoC] wall removed
+### session 3
+[2026-12-31 23:26:34.4110453] [PalSchema] Loading mod: WedgeVillageSchema
+[2026-12-31 23:26:34.6299652] Mod 'WedgeVillagePoC' has enabled.txt, starting mod.
+[2026-12-31 23:26:34.6304098] [Lua] [WedgeVillagePoC] loaded marker=WEDGE-POC-7F3A
+[2026-12-31 23:26:35.4620292] [PalSchema] Added shop for WedgeMerchant (ShopTableId: WedgeGeneralStore)
+[2026-12-31 23:26:35.4637940] [PalSchema] Added new npc 'WedgeMerchant'
+[2026-12-31 23:26:35.4640177] Added new spawn: (WedgeMerchant @ [X: -346040.000, Y: 263000.000, Z: 4100.000])

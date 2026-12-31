@@ -16,7 +16,7 @@ An original, walkable settlement added to Palworld's open world, populated by NP
 - `docs/` — design, architecture, discovery and implementation roadmap.
 - `village/` — engine-neutral settlement and resident data.
 - `assets/` — original asset inventory and provenance.
-- `mod/` — future game integration, kept separate from design data.
+- `mod/` — game integration: discovery notes and the test mod.
 - `tools/` and `tests/` — offline validation of settlement data.
 
 ## Quick start
@@ -28,6 +28,6 @@ python -m unittest discover -s tests -v
 python tools/validate_village.py
 ```
 
-The first milestone is a reversible in-game proof of concept: establish a supported mod-loading path for the installed game version, then place one original structure and one resident in a test location. No runtime integration is claimed by this scaffold.
+The first milestone is a reversible in-game proof of concept: establish a supported mod-loading path for the installed game version, then place one original structure and one resident in a test location. A test mod in `mod/poc` places a wall and a named shopkeeper. Trading worked in a live test, but the packaged shop fix, quests, protection and performance are untested. See the [feasibility audit](docs/modding-feasibility-audit.md).
 
 See [village design](docs/design.md), [technical approach](docs/architecture.md), and [roadmap](docs/roadmap.md).

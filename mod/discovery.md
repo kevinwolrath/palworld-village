@@ -4,11 +4,11 @@ Record evidence before selecting a runtime implementation:
 
 | Item | Status |
 | --- | --- |
-| Installed Palworld version / platform | Unknown |
-| Supported mod loader / version | Unverified |
-| Asset authoring and packaging toolchain | Unverified |
-| World coordinate and placement API | Unverified |
-| NPC class, navigation and interaction API | Unverified |
-| Save, persistence and removal behavior | Unverified |
+| Installed Palworld version / platform | v1.1.1.106792, Steam build 27405241 |
+| Supported mod loader / version | UE4SS 4.0.0 (Okaetsu Palworld build) and PalSchema 0.6.73, both load |
+| Asset authoring and packaging toolchain | Unverified; community docs name Unreal Engine 5.1 |
+| World coordinate and placement API | Works: `UWorld` SpawnActor from Lua, coordinates in centimetres |
+| NPC class, navigation and interaction API | NPC and shop purchases work; navigation and dialogue unverified |
+| Save, persistence and removal behavior | Mod files remove cleanly; effect on saves unverified |
 
-This directory is reserved for verified integration code. No loadable mod is included yet.
+The test mod is in `poc/`. Full results: `../docs/modding-feasibility-audit.md`.

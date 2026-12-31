@@ -1,0 +1,9 @@
+[
+  {
+    "Type": "MonoNPC",
+    "NPCID": "WedgeMerchant",
+    "Level": 10,
+    "Location": { "X": -346040.0, "Y": 263000.0, "Z": 4100.0 },
+    "Rotation": { "Pitch": 0.0, "Yaw": -90.0, "Roll": 0.0 }
+  }
+]
