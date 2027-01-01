@@ -37,8 +37,8 @@ Read on 2026-12-31. Source code was read but not run, and none was copied. "Page
 
 | Mod | Read | What it shows for us |
 | --- | --- | --- |
-| [Palworld Quests](https://steamcommunity.com/sharedfiles/filedetails/?id=3797057330) | Page | Original quests with rewards and NPC givers exist. Adds its own tab to the Mission screen and reads progress from the character's record |
-| [Palworld AI](https://www.nexusmods.com/palworld/mods/6391) | Search summary only; Nexus blocks automated reading | Said to give human NPCs conversation and let them follow the player |
+| [Palworld Quests](https://steamcommunity.com/sharedfiles/filedetails/?id=3797057330) 0.2.2 | Source | Own quest system in Lua: objectives, rewards, story chains, and progress in a file. Existing game characters act as quest givers |
+| [Palworld AI](https://www.nexusmods.com/palworld/mods/6391) 6.59 | Source, not its Python bridge in full | Human NPCs walk to a target with `MoveToActor`, can be made to stand down, and can be spawned and hidden. Chat replies come from a local AI model |
 | [PalworldVO](https://steamcommunity.com/sharedfiles/filedetails/?id=3773116923) | Page | The talk window can be hooked from Lua |
 | [Passive Pals](https://github.com/Alkeari/PassivePals-PUBLIC) | Source | Wild Pals' reactions can be changed per creature through `AIResponsePreset` on the AI sensor |
 | [Pal Event Director](https://github.com/throndir2/PalEventDirector) | Source | Spawns human NPCs with `SpawnNPCForServer` and directs them; its author reports crashes and calls it a laboratory build |
@@ -49,7 +49,20 @@ Published type listings also show, untested by us:
 - The game's own NPC spawner, `BP_MonoNPCSpawner_C`, has a walking route (`PathWalkArray`, `WalkPointRefarence`).
 - The game's NPC conversations have functions to check for, take and give items (`HasRequestItem`, `CunsumeRequestItem`, `AddItemToInventory`).
 
-Passive Pals' licence forbids modified or derived versions, and several other mods state no licence.
+Lessons from those two mods' code, comments and changelog, untested by us:
+- **Talking:** hook `PalPlayerController:RequestStartNPCTalkFlow` and `PalNPCTalkFlowComponent:RequestStartTalkFlow`;
+  `GetTalker` returns the character.
+- **Talkable residents:** the author found a spawned human had no Talk prompt without a unique NPC ID and a squad, never
+  finished this, and switched it off. Our shopkeeper uses the game's own spawner, so check his Talk prompt first.
+- **Own dialogue:** Palworld Quests does not add text to the game's conversation window. Treat that as unsolved.
+- **Walking:** turn the NPC's own AI off with `SetActiveAI(false)`, then give it a destination. Both mods act on characters near the player.
+- **Standing down:** `GetHateSystem():ChangeHate` lowers a character's anger at a target. This may stop a pursuit (A05).
+- **Rewards:** adding items directly works in single player; multiplayer needs the server to do it.
+- **Progress:** a separate file per player. Ours must also be kept per world.
+- **Crash causes reported:** scanning objects on the title screen or while loading, hooks that trigger themselves, starting
+  timers twice, and hooking the item-added function.
+
+Palworld AI lists no licence in its download, and neither does Palworld Quests. Passive Pals' licence forbids modified or derived versions, and several other mods state no licence.
 We may use facts about the game's own functions, but must write our own code.
 
 ## Requirement results
@@ -58,11 +71,11 @@ Outcomes: demonstrated / partial / unsupported / not tested. Evidence: [session 
 
 | ID | Outcome | Result | Missing, and next smallest step |
 | --- | --- | --- | --- |
-| A01 | partial | Environment, tools and comparable mods recorded above | Read the code of Palworld Quests and Palworld AI |
+| A01 | partial | Environment, tools and comparable mods recorded above | None for single-player; recheck versions after a game update |
 | A02 | partial | Our mod loads and logs a unique marker; uninstall removes every added file | Start the game once after removal |
 | A03 | partial | Wall at a chosen point, no base needed, has collision, exactly one after leaving and returning, nothing left over in the save after a restart | The mod's own wall across a restart, and navigation around it, are untested; uses an engine cube, not an original mesh |
-| A04 | partial | Named shopkeeper appears at a fixed point, exactly one after leaving and returning | Walking between two points, talking to him, and identity after a restart |
-| A05 | not tested | `SetSpawnDisableFlag` exists, and Passive Pals changes how creatures react | Disable spawners in a zone, make creatures near it ignore people, then test pursuit by a wild Pal and a bandit |
+| A04 | partial | Named shopkeeper appears at a fixed point, exactly one after leaving and returning | Check his Talk prompt, walk him between two points with his AI paused, and check identity after a restart |
+| A05 | not tested | `SetSpawnDisableFlag` exists, and Passive Pals changes how creatures react | Disable spawners in a zone, make creatures near it ignore people, then test pursuit by a wild Pal and a bandit, lowering their anger at the boundary |
 | A06 | partial | Bought 3 wood for exactly 30 gold; purchases without enough gold took nothing | Use the real shop screen; check inventory and the packaged shop fix after a restart |
 | A07 | not tested | `DT_PalQuestData` holds 156 quests as table rows, each pointing to a blueprint class. Palworld Quests runs its own quest system instead | Build one small quest in our own Lua: talk, bring items, get a reward once, save progress |
 | A08 | not tested | Runtime placement of a mesh works | Package one original modular mesh with collision and LODs |
